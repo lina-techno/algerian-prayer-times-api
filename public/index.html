@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1d4a38" />
+    <meta name="description" content="Horaires de prière en Algérie, calculés localement selon la méthode algérienne." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Horaires de prière — Algérie</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="nav">
+        <a class="brand" href="/">Horaires de prière</a>
+        <a href="https://lina-tireche.tech">Portfolio</a>
+      </header>
+      <main>
+        <section class="hero">
+          <p class="arabic" lang="ar">مواقيت الصلاة في الجزائر</p>
+          <h1>Horaires de prière en Algérie</h1>
+          <p>Calcul indicatif avec paramètres astronomiques (18°/17°). Vérifiez les horaires officiels auprès de votre mosquée ou des autorités locales.</p>
+        </section>
+        <section class="panel">
+          <form id="form" class="form">
+            <label for="search">Rechercher une wilaya</label><input type="search" id="search" placeholder="Français, arabe ou code"><label for="wilaya">Wilaya</label>
+            <div class="row">
+              <select id="wilaya" name="wilaya" required></select>
+              <label>Date<input type="date" id="date" min="1900-01-01" max="2100-12-31" required></label><button class="primary" type="submit">Afficher les horaires</button><button id="today" type="button">Aujourd’hui</button>
+            </div>
+          </form>
+          <p id="status" class="status" role="status"></p>
+          <div id="result" class="times" hidden></div><p id="next" role="status"></p>
+        </section>
+        <section class="panel" id="month-panel" hidden><h2>Calendrier mensuel</h2><div class="row"><a id="csv" class="button" download>Exporter CSV</a><button id="print">Imprimer</button></div><div class="table-scroll"><table id="calendar"></table></div></section><section class="panel docs">
+          <h2>Documentation API</h2>
+          <p><code>GET /api/wilayas</code> — liste des wilayas</p>
+          <p><code>GET /api/today/:code</code> — horaires du jour</p>
+          <p><code>GET /api/next/:code</code> — prochaine prière</p>
+          <p><code>GET /api/prayer-times/:code?month=1&amp;year=2027</code> — calendrier mensuel</p>
+          <p><a href="/api/openapi.json">Spécification OpenAPI JSON</a></p><p class="muted">Les réponses JSON restent disponibles pour les applications. L’accueil HTML s’affiche dans le navigateur.</p>
+        </section>
+      </main>
+      <footer>Lina Techno · Données de référence</footer>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
